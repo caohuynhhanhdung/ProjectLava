@@ -1,0 +1,18 @@
+.menu-text, 
+#sidebarTitle{
+    transition: opacity .2s ease, transform .2s ease, width .2s ease;
+    transform-origin: left center;
+}
+
+/* Khi sidebar collapsed */
+.sidebar-collapsed .menu-text,
+.sidebar-collapsed #sidebarTitle{
+    opacity: 0;
+    transform: scaleX(0);
+    width: 0;           
+    overflow: hidden;  
+    white-space: nowrap; 
+    pointer-events: none;
+}
+
+

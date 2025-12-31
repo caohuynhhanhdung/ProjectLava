@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo lỗi hệ thống</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css">
+
+    <!-- Tailwind CSS (BẮT BUỘC để giao diện hiển thị) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bootstrap (nếu bạn vẫn muốn xài thêm component) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/admin/general.css">
+</head>
+
+<body>
+    <div id="root">
+        <div class="min-h-screen bg-gray-50">
+            <aside id="sidebar"
+                class="fixed top-0 left-0 h-full bg-white border-r border-gray-200 transition-all duration-300 z-40 w-64">
+                <div class="h-16 flex items-center justify-between px-4 border-b border-gray-200">
+                    <h1 id="sidebarTitle" class="text-xl font-bold text-gray-900">Admin Panel</h1>
+                    <i id="sidebarIcon" class="ri-admin-line text-xl text-gray-900 hidden"></i>
+                    <button id="toggleSidebar"
+                        class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+                        <i class="ri-menu-fold-line text-xl text-gray-600"></i>
+                    </button>
+                </div>
+
+                <nav class="p-4 space-y-1">
+                    <a class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors cursor-pointer text-gray-700 hover:bg-gray-100"
+                        href="/public/html/admin/dashboard.html" data-discover="true">
+                        <i class="ri-dashboard-line text-xl"></i>
+                        <span class="font-medium whitespace-nowrap menu-text">Tổng quan</span>
+                    </a>
+                    <a class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors cursor-pointer text-gray-700 hover:bg-gray-100"
+                        href="/public/html/admin/users_manager.html" data-discover="true">
+                        <i class="ri-user-settings-line text-xl"></i>
+                        <span class="font-medium whitespace-nowrap menu-text">Quản lý người dùng</span>
+                    </a>
+                    <a class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors cursor-pointer text-gray-700 hover:bg-gray-100"
+                        href="/public/html/admin/backup.html" data-discover="true">
+                        <i class="ri-database-2-line text-xl"></i>
+                        <span class="font-medium whitespace-nowrap menu-text">Sao lưu dữ liệu</span>
+                    </a>
+                    <a class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors cursor-pointer text-gray-700 hover:bg-gray-100"
+                        href="/public/html/admin/reports.html" data-discover="true">
+                        <i class="ri-bar-chart-box-line text-xl"></i>
+                        <span class="font-medium whitespace-nowrap menu-text">Báo cáo thống kê</span>
+                    </a>
+                    <a class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors cursor-pointer bg-blue-50 text-blue-600"
+                        href="/public/html/admin/errors.html" data-discover="true">
+                        <i class="ri-bug-line text-xl"></i>
+                        <span class="font-medium whitespace-nowrap menu-text">Báo lỗi hệ thống</span>
+                    </a>
+                    <a class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors cursor-pointer text-gray-700 hover:bg-gray-100"
+                        href="/public/html/admin/settings.html" data-discover="true">
+                        <i class="ri-settings-3-line text-xl"></i>
+                        <span class="font-medium whitespace-nowrap menu-text">Cài đặt hệ thống</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <div id="mainContent" class="transition-all duration-300 ml-64">
+                <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6">
+                    <div class="flex items-center space-x-4">
+                        <h2 class="text-lg font-semibold text-gray-900">Báo lỗi hệ thống</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button
+                            class="relative w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+                            <i class="ri-notification-3-line text-xl text-gray-600"></i>
+                            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+
+                        <div id="userMenuWrapper" class="relative">
+                            <button id="userMenuBtn"
+                                class="flex items-center space-x-3 px-3 py-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                    <span class="text-sm font-semibold text-white">AD</span>
+                                </div>
+
+                                <div class="text-left">
+                                    <p class="text-sm font-medium text-gray-900">Admin</p>
+                                    <p class="text-xs text-gray-500">Quản trị viên</p>
+                                </div>
+                                <i class="ri-arrow-down-s-line text-gray-600"></i>
+                            </button>
+
+                            <div id="userMenuOverlay" class="fixed inset-0 z-10 hidden"></div>
+                            <div id="userMenuDropdown"
+                                class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-20 hidden">
+                                <a class="flex items-center space-x-2 px-4 py-2 hover:bg-gray-100 transition-colors cursor-pointer"
+                                    href="/public/html/admin/profile.html" data-discover="true">
+                                    <i class="ri-user-line text-gray-600"></i>
+                                    <span class="text-sm text-gray-700">Thông tin cá nhân</span>
+                                </a>
+                                <a class="flex items-center space-x-2 px-4 py-2 hover:bg-gray-100 transition-colors cursor-pointer"
+                                    href="/public/html/admin/settings.html" data-discover="true">
+                                    <i class="ri-settings-3-line text-gray-600"></i>
+                                    <span class="text-sm text-gray-700">Cài đặt</span>
+                                </a>
+                                <hr class="my-2 border-gray-200">
+                                <form action="{{ route('logout') }}" method="POST" class="m-0 p-0">
+                                    @csrf
+                                    <button type="submit"
+                                        class="w-full flex items-center space-x-2 px-4 py-2 hover:bg-gray-100 transition-colors cursor-pointer text-left">
+                                        <i class="ri-logout-box-line text-red-600"></i>
+                                        <span class="text-sm text-red-600">Đăng xuất</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="p-6">
+                    <div class="space-y-6">
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">Báo lỗi hệ thống</h1>
+                            <p class="text-sm text-gray-600 mt-1">Quản lý và xử lý các lỗi hệ thống được báo cáo</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-gray-600 mb-1">Tổng số lỗi</p>
+                                        <p class="text-3xl font-bold text-gray-900">5</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-gray-500 rounded-lg flex items-center justify-center">
+                                        <i class="ri-bug-line text-2xl text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-gray-600 mb-1">Lỗi nghiêm trọng</p>
+                                        <p class="text-3xl font-bold text-red-600">2</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center">
+                                        <i class="ri-error-warning-line text-2xl text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-gray-600 mb-1">Lỗi mới</p>
+                                        <p class="text-3xl font-bold text-purple-600">1</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+                                        <i class="ri-notification-badge-line text-2xl text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-gray-600 mb-1">Đang xử lý</p>
+                                        <p class="text-3xl font-bold text-blue-600">2</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                                        <i class="ri-time-line text-2xl text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                            <div
+                                class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0 gap-4">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-sm font-medium text-gray-700">Mức độ:</span>
+                                    <button id="levelAll"
+                                        class="filter-btn level-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-gray-900 text-white"
+                                        fdprocessedid="n656n">Tất cả</button>
+                                    <button id="levelCritical"
+                                        class="filter-btn level-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-red-100 text-red-700 hover:bg-red-200"
+                                        fdprocessedid="rtzmkg">Nghiêm trọng</button>
+                                    <button id="levelHigh"
+                                        class="filter-btn level-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-orange-100 text-orange-700 hover:bg-orange-200"
+                                        fdprocessedid="ychvh9">Cao</button>
+                                    <button id="levelMedium"
+                                        class="filter-btn level-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-yellow-100 text-yellow-700 hover:bg-yellow-200"
+                                        fdprocessedid="zld97">Trung bình</button>
+                                    <button id="levelLow"
+                                        class="filter-btn level-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-blue-100 text-blue-700 hover:bg-blue-200"
+                                        fdprocessedid="ocu4ls">Thấp</button>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-sm font-medium text-gray-700">Trạng thái:</span>
+                                    <button id="statusAll"
+                                        class="filter-btn status-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-gray-900 text-white"
+                                        fdprocessedid="6pcmh5">Tất cả</button>
+                                    <button id="statusNew"
+                                        class="filter-btn status-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-purple-100 text-purple-700 hover:bg-purple-200"
+                                        fdprocessedid="fnw4mo">Mới</button>
+                                    <button id="statusInProgress"
+                                        class="filter-btn status-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-blue-100 text-blue-700 hover:bg-blue-200"
+                                        fdprocessedid="u0jomr">Đang xử lý</button>
+                                    <button id="statusResolved"
+                                        class="filter-btn status-btn px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap bg-green-100 text-green-700 hover:bg-green-200"
+                                        fdprocessedid="rw7rh">Đã giải quyết</button>
+                                </div>
+                                <div class="relative flex-1 lg:max-w-xs">
+                                    <i
+                                        class="ri-search-line absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input id="searchBugInput" placeholder="Tìm kiếm lỗi..."
+                                        class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full text-sm"
+                                        type="text" value fdprocessedid="zi9kj">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50 border-b border-gray-200">
+                                        <tr>
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase trancking-wider">
+                                                Lỗi</th>
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase trancking-wider">
+                                                Danh mục</th>
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase trancking-wider">
+                                                Mức độ</th>
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase trancking-wider">
+                                                Trạng thái</th>
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase trancking-wider">
+                                                Người báo cáo</th>
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase trancking-wider">
+                                                Ngày báo cáo</th>
+                                            <th
+                                                class="px-6 py-3 text-right text-xs font-semibold text-gray-700 uppercase trancking-wider">
+                                                Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4">
+                                                <div>
+                                                    <p class="text-sm font-medium text-gray-900">Lỗi đăng nhập không
+                                                        thành công</p>
+                                                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Người dùng không
+                                                        thể đăng nhập sau khi nhập đúng thông tin</p>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 whitespace-nowrap">Xác
+                                                    thực</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-orange-100 text-orange-800">Cao</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-blue-100 text-blue-800">Đang
+                                                    xử lý</span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">Nguyễn Văn A</td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">20/01/2024 14:30</td>
+                                            <td class="px-6 py-4 text-right">
+                                                <div class="flex items-center justify-end space-x-2">
+                                                    <button
+                                                        class="w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xem chi tiết" fdprocessedid="lnlir">
+                                                        <i class="ri-eye-line"></i>
+                                                    </button>
+                                                    <button data-action="mark-done"
+                                                        class="w-8 h-8 flex items-center justify-center text-green-600 hover:bg-green-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Đánh dấu đã giải quyết" fdprocessedid="so5vvx">
+                                                        <i class="ri-check-line"></i>
+                                                    </button>
+                                                    <button data-action="delete-row"
+                                                        class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xóa" fdprocessedid="l63hov">
+                                                        <i class="ri-delete-bin-line"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4">
+                                                <div>
+                                                    <p class="text-sm font-medium text-gray-900">Dữ liệu không được lưu
+                                                    </p>
+                                                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Thông tin người
+                                                        dùng nhập vào không được lưu vào cơ sở dữ liệu</p>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 whitespace-nowrap">Cơ
+                                                    sở dữ liệu</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-red-100 text-red-800">Nghiêm
+                                                    trọng</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-purple-100 text-purple-800">Mới</span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">Trần Thị B</td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">20/01/2024 10:15</td>
+                                            <td class="px-6 py-4 text-right">
+                                                <div class="flex items-center justify-end space-x-2">
+                                                    <button
+                                                        class="w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xem chi tiết" fdprocessedid="lnlir">
+                                                        <i class="ri-eye-line"></i>
+                                                    </button>
+                                                    <button data-action="mark-done"
+                                                        class="w-8 h-8 flex items-center justify-center text-green-600 hover:bg-green-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Đánh dấu đã giải quyết" fdprocessedid="so5vvx">
+                                                        <i class="ri-check-line"></i>
+                                                    </button>
+                                                    <button data-action="delete-row"
+                                                        class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xóa" fdprocessedid="l63hov">
+                                                        <i class="ri-delete-bin-line"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4">
+                                                <div>
+                                                    <p class="text-sm font-medium text-gray-900">Hiển thị sai thông tin
+                                                    </p>
+                                                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Thông tin hiển
+                                                        thị trên trang không khớp với dữ liệu thực tế</p>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 whitespace-nowrap">Giao
+                                                    diện</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-yellow-100 text-yellow-800">Trung
+                                                    bình</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-green-100 text-green-800">Đã
+                                                    giải quyết</span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">Lê Văn C</td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">19/01/2024 16:45</td>
+                                            <td class="px-6 py-4 text-right">
+                                                <div class="flex items-center justify-end space-x-2">
+                                                    <button
+                                                        class="w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xem chi tiết" fdprocessedid="lnlir">
+                                                        <i class="ri-eye-line"></i>
+                                                    </button>
+                                                    <button data-action="delete-row"
+                                                        class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xóa" fdprocessedid="l63hov">
+                                                        <i class="ri-delete-bin-line"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4">
+                                                <div>
+                                                    <p class="text-sm font-medium text-gray-900">Tốc độ tải trang chậm
+                                                    </p>
+                                                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Trang web mất quá
+                                                        nhiều thời gian để tải</p>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 whitespace-nowrap">Hiệu
+                                                    suất</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-blue-100 text-blue-800">Thấp</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-blue-100 text-blue-800">Đang
+                                                    xử lý</span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">Phạm Thị D</td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">18/01/2024 09:20</td>
+                                            <td class="px-6 py-4 text-right">
+                                                <div class="flex items-center justify-end space-x-2">
+                                                    <button
+                                                        class="w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xem chi tiết" fdprocessedid="lnlir">
+                                                        <i class="ri-eye-line"></i>
+                                                    </button>
+                                                    <button data-action="mark-done"
+                                                        class="w-8 h-8 flex items-center justify-center text-green-600 hover:bg-green-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Đánh dấu đã giải quyết" fdprocessedid="so5vvx">
+                                                        <i class="ri-check-line"></i>
+                                                    </button>
+                                                    <button data-action="delete-row"
+                                                        class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xóa" fdprocessedid="l63hov">
+                                                        <i class="ri-delete-bin-line"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-6 py-4">
+                                                <div>
+                                                    <p class="text-sm font-medium text-gray-900">Lỗi 500 khi truy cập
+                                                        trang</p>
+                                                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Xuất hiện lỗi 500
+                                                        Internal Server Error khi truy cập một số trang</p>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 whitespace-nowrap">Server</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-red-100 text-red-800">Nghiêm
+                                                    trọng</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-blue-100 text-blue-800">Đang
+                                                    xử lý</span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">Hoàng Văn E</td>
+                                            <td class="px-6 py-4 text-sm text-gray-900">20/01/2024 11:00</td>
+                                            <td class="px-6 py-4 text-right">
+                                                <div class="flex items-center justify-end space-x-2">
+                                                    <button
+                                                        class="w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xem chi tiết" fdprocessedid="lnlir">
+                                                        <i class="ri-eye-line"></i>
+                                                    </button>
+                                                    <button data-action="mark-done"
+                                                        class="w-8 h-8 flex items-center justify-center text-green-600 hover:bg-green-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Đánh dấu đã giải quyết" fdprocessedid="so5vvx">
+                                                        <i class="ri-check-line"></i>
+                                                    </button>
+                                                    <button data-action="delete-row"
+                                                        class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                                                        title="Xóa" fdprocessedid="l63hov">
+                                                        <i class="ri-delete-bin-line"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="modal"
+                            class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 hidden">
+                            <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                                <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                                    <h3 class="text-lg font-semibold text-gray-900">Chi tiết lỗi</h3>
+                                    <button id="closeModal"
+                                        class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+                                        fdprocessedid="0v94uj">
+                                        <i class="ri-close-line text-xl text-gray-600"></i>
+                                    </button>
+                                </div>
+                                <div class="p-6 space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Tiêu đề</label>
+                                        <p class="text-sm text-gray-900" id="modalTitle"></p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Mô tả chi
+                                            tiết</label>
+                                        <p class="text-sm text-gray-900" id="modalDesc"></p>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Danh mục</label>
+                                            <p class="text-sm text-gray-900" id="modalCategory"></p>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Mức độ</label>
+                                            <span
+                                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-orange-100 text-orange-800"
+                                                id="modalLevel"></span>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Người báo
+                                                cáo</label>
+                                            <p class="text-sm text-gray-900" id="modalReporter"></p>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Ngày báo
+                                                cáo</label>
+                                            <p class="text-sm text-gray-900" id="modalDate"></p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Trạng
+                                                thái</label>
+                                            <span
+                                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-blue-100 text-blue-800"
+                                                id="modalStatus"></span>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Người xử
+                                                lý</label>
+                                            <p class="text-sm text-gray-900" id="modalHandler"></p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Cập nhật trạng
+                                            thái</label>
+                                        <select
+                                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer"
+                                            fdprocessedid="a4gxv2">
+                                            <option value="new">Mới</option>
+                                            <option value="in-progress">Đang xử lý</option>
+                                            <option value="resolved">Đã giải quyết</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-end space-x-3 p-6 border-t border-gray-200">
+                                    <button id="closeModalBtn"
+                                        class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                                        fdprocessedid="3pabt5">Đóng</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <script src="/public/js/admin/general.js"></script>
+    <script src="/public/js/admin/errors.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="page-title" content="Cài đặt hệ thống">
+</head>
+
+<body>
+    <template id="pageContent">
+        <div class="space-y-6">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Cài đặt hệ thống</h1>
+                <p class="text-sm text-gray-600 mt-1">Quản lý các thiết lập và cấu hình hệ thống</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Cài đặt chung</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tên hệ thống</label>
+                        <input class="w-full px-3 py-2 border boder-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="text" value="Hệ thống quản lý dự án" fdprocessedid="47sta">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email quản trị</label>
+                        <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="email" value="admin@example.com" fdprocessedid="qam2t">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả hệ thống</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">Nền tảng quản lý dự án và công việc hiệu quả</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Múi giờ</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer" fdprocessedid="e6212j">
+                            <option value="Asia/Ho_Chi_Minh">Việt Nam (GMT+7)</option>
+                            <option value="Asia/Bangkok">Bangkok (GMT+7)</option>
+                            <option value="Asia/Singapore">Singapore (GMT+8)</option>
+                            <option value="Asia/Tokyo">Tokyo (GMT+9)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Định dạng ngày</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer" fdprocessedid="k0wqn7">
+                            <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                            <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                            <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Định dạng giờ</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer" fdprocessedid="3jvr8">
+                            <option value="24h">24 giờ</option>
+                            <option value="12h">12 giờ (AM/PM)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="ji37m">Lưu cài đặt</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-900">Trạng thái công việc</h2>
+                    <button id="openAddStatus" class="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="7tuoto">
+                        <i class="ri-add-line"></i>
+                        <span>Thêm trạng thái</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-gray-100 text-gray-800">Todo</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Công việc chưa bắt đầu</p>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-status-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="ect53">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="f5p7w9">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-blue-100 text-blue-800">Doing</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Đang thực hiện</p>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-status-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="ect53">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="f5p7w9">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-yellow-100 text-yellow-800">Pending</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Tạm dừng, chờ xử lý</p>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-status-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="ect53">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="f5p7w9">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-green-100 text-green-800">Done</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Đã hoàn thành</p>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-status-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="ect53">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="f5p7w9">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-900">Mức độ ưu tiên</h2>
+                    <button id="openAddLevel" class="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="7tuoto">
+                        <i class="ri-add-line"></i>
+                        <span>Thêm mức độ</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-gray-100 text-gray-800">Thấp</span>
+                                    <span class="text-xs text-gray-500">Cấp 1</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-level-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="yup2dl">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="4iphw">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-blue-100 text-blue-800">Trung bình</span>
+                                    <span class="text-xs text-gray-500">Cấp 2</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-level-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="yup2dl">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="4iphw">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-orange-100 text-orange-800">Cao</span>
+                                    <span class="text-xs text-gray-500">Cấp 3</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-level-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="yup2dl">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="4iphw">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap bg-red-100 text-red-800">Khẩn cấp</span>
+                                    <span class="text-xs text-gray-500">Cấp 4</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="edit-level-btn w-8 h-8 flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="yup2dl">
+                                    <i class="ri-edit-line"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer" fdprocessedid="4iphw">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Cài đặt bảo mật</h2>
+                <div class="space-y-4">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Xác thực hai yếu tố</p>
+                            <p class="text-xs text-gray-500">Yêu cầu mã xác thực khi đăng nhập</p>
+                        </div>
+                        <input class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer" type="checkbox">
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian hết phiên (phút)</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="number" value="30" fdprocessedid="xcup6">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu hết hạn (ngày)</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="number" value="90" fdprocessedid="mjqwfk">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Số lần đăng nhập sai tối đa</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="number" value="5" fdprocessedid="699mn">
+                        </div>
+                    </div>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Danh sách IP cho phép</p>
+                            <p class="text-xs text-gray-500">Chỉ cho phép truy cập từ các IP được chỉ định</p>
+                        </div>
+                        <input class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer" type="checkbox">
+                    </label>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="bhbr6z">Lưu cài đặt</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Cài đặt thông báo</h2>
+                <div class="space-y-4">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Thông báo qua email</p>
+                            <p class="text-xs text-gray-500">Gửi thông báo quan trọng qua email</p>
+                        </div>
+                        <input class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer" type="checkbox" checked>
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Cảnh báo hệ thống</p>
+                            <p class="text-xs text-gray-500">Thông báo về tình trạng hệ thống</p>
+                        </div>
+                        <input class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer" type="checkbox" checked>
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Đăng ký người dùng mới</p>
+                            <p class="text-xs text-gray-500">Thông báo khi có người dùng mới đăng ký</p>
+                        </div>
+                        <input class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer" type="checkbox" checked>
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Báo cáo lỗi</p>
+                            <p class="text-xs text-gray-500">Thông báo khi có lỗi hệ thống mới</p>
+                        </div>
+                        <input class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer" type="checkbox" checked>
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Thông báo sao lưu</p>
+                            <p class="text-xs text-gray-500">Thông báo về trạng thái sao lưu dữ liệu</p>
+                        </div>
+                        <input class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer" type="checkbox" checked>
+                    </label>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="jsi7s">Lưu cài đặt</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Chế độ bảo trì</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Thông báo bảo trì</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Nhập thông báo hiển thị khi hệ thống bảo trì">Hệ thống đang bảo trì. Vui lòng quay lại sau.</textarea>
+                    </div>
+                    <button class="w-full px-4 py-3 rounded-lg transition-colors cursor-pointer whitespace-nowrap bg-orange-600 text-white hover:bg-orange-700" fdprocessedid="x7g5hu">Bật chế độ bảo trì</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Thao tác hệ thống</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center space-x-2 px-4 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="b54fti">
+                        <i class="ri-delete-bin-line"></i>
+                        <span>Xóa cache hệ thống</span>
+                    </button>
+                    <button class="flex items-center justify-center space-x-2 px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="704v9a">
+                        <i class="ri-restart-line"></i>
+                        <span>Khôi phục cài đặt mặc định</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="addStatusModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 hidden">
+                <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Thêm trạng thái mới</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tên trạng thái</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Nhập tên trạng thái" type="text" value fdprocessedid="a9z4p5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Màu sắc</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer" fdprocessedid="s2rfk9">
+                                <option value="gray">Xám</option>
+                                <option value="blue">Xanh dương</option>
+                                <option value="yellow">Vàng</option>
+                                <option value="green">Xanh lá</option>
+                                <option value="orange">Cam</option>
+                                <option value="red">Đỏ</option>
+                                <option value="purple">Tím</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả</label>
+                            <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none" placeholder="Nhập mô tả"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end space-x-3 mt-6">
+                        <button data-close-status-add class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="ptqadt">Hủy</button>
+                        <button data-close-status-add class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="t79mr">Thêm mới</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="editStatusModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 hidden">
+                <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Chỉnh sửa trạng thái</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tên trạng thái</label>
+                            <input id="editStatusName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="text" value fdprocessedid="q75c7v">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Màu sắc</label>
+                            <select id="editStatusColor" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer" fdprocessedid="pyhzed">
+                                <option value="gray">Xám</option>
+                                <option value="blue">Xanh dương</option>
+                                <option value="yellow">Vàng</option>
+                                <option value="green">Xanh lá</option>
+                                <option value="orange">Cam</option>
+                                <option value="red">Đỏ</option>
+                                <option value="purple">Tím</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả</label>
+                            <textarea id="editStatusDesc" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end space-x-3 mt-6">
+                        <button data-close-status-edit class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="ptqadt">Hủy</button>
+                        <button data-close-status-edit class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="5dkfni">Lưu thay đổi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="addLevelModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 hidden">
+                <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Thêm mức độ ưu tiên mới</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tên mức độ</label>
+                            <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Nhập tên mức độ" type="text" value fdprocessedid="a9z4p5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Màu sắc</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer" fdprocessedid="s2rfk9">
+                                <option value="gray">Xám</option>
+                                <option value="blue">Xanh dương</option>
+                                <option value="yellow">Vàng</option>
+                                <option value="green">Xanh lá</option>
+                                <option value="orange">Cam</option>
+                                <option value="red">Đỏ</option>
+                                <option value="purple">Tím</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Cấp độ</label>
+                            <input min="1" max="10" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="number" value="1" fdprocessedid="lwwfz">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end space-x-3 mt-6">
+                        <button data-close-level-add class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="ptqadt">Hủy</button>
+                        <button data-close-level-add class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="t79mr">Thêm mới</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="editLevelModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 hidden">
+                <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Chỉnh sửa mức độ ưu tiên</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tên mức độ</label>
+                            <input id="editLevelName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="text" value fdprocessedid="jgnrw">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Màu sắc</label>
+                            <select id="editLevelColor" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer" fdprocessedid="t1c5hn">
+                                <option value="gray">Xám</option>
+                                <option value="blue">Xanh dương</option>
+                                <option value="yellow">Vàng</option>
+                                <option value="green">Xanh lá</option>
+                                <option value="orange">Cam</option>
+                                <option value="red">Đỏ</option>
+                                <option value="purple">Tím</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Cấp độ</label>
+                            <input id="editLevel" min="1" max="10" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" type="number" fdprocessedid="wjidli">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end space-x-3 mt-6">
+                        <button data-close-level-edit class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="ptqadt">Hủy</button>
+                        <button data-close-level-edit class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap" fdprocessedid="t79mr">Lưu thay đổi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</body>
+</html>
